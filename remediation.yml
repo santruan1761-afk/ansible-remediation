@@ -12,3 +12,7 @@
           NODE={{ node }}
           SEVERITY={{ severity }}
           MESSAGE={{ description }}
+
+    - name: Simular restart nginx
+      debug:
+        msg: "Reiniciando nginx en {{ node }}"
