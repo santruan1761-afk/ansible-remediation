@@ -1,0 +1,14 @@
+---
+- name: Remediation desde ServiceNow
+  hosts: localhost
+  gather_facts: no
+
+  tasks:
+    - name: Mostrar datos de la alerta
+      debug:
+        msg: |
+          ALERTA:
+          ID={{ alert_sys_id }}
+          NODE={{ node }}
+          SEVERITY={{ severity }}
+          MESSAGE={{ description }}
