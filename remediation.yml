@@ -1,6 +1,7 @@
 ---
-- name: Remediation desde ServiceNow
-  hosts: localhost
+- name: Remediation nginx real
+  hosts: all
+  become: yes
   gather_facts: no
 
   tasks:
@@ -8,11 +9,12 @@
       debug:
         msg: |
           ALERTA:
-          ID={{ alert_sys_id }}
-          NODE={{ node }}
-          SEVERITY={{ severity }}
-          MESSAGE={{ description }}
+          ID={{ alert_sys_id | default('SIN_ID') }}
+          NODE={{ node | default('SIN_NODE') }}
+          SEVERITY={{ severity | default('SIN_SEVERITY') }}
+          MESSAGE={{ description | default('SIN_DESCRIPTION') }}
 
     - name: Reiniciar nginx
-      become: yes
-      shell: systemctl stop nginx
+      service:
+        name: nginx
+        state: restarted
